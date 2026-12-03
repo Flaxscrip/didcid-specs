@@ -4,7 +4,7 @@ This section specifies version-1 operation acceptance and evidence selection, as
 
 ### Distribution and retrieval
 
-A DID is derived by signing and hashing its creation operation, without a registrar or registry transaction. Archon distributes creation, update, and deletion operations—including batch asset operations—through Hyperswarm gossip. Operations for DIDs using the `local` registry are excluded from gossip. Gossip receipt alone does not confer chain confirmation. Nodes use retained operation/history data first, with IPFS as fallback retrieval for missing content. IPFS storage and optional auxiliary pinning support availability; they do not create identity or grant authorization.
+A DID is derived by signing and hashing its creation operation, without a registrar or registry transaction. Archon distributes creation, update, and deletion operations—including batch asset operations—through Hyperswarm gossip. Operations for DIDs using the `local` registry are excluded from gossip. Gossip receipt alone does not confer chain confirmation. A node that accepts a creation, update, or deletion stores the operation in IPFS under its operation ID, on every registry including `local`; storing it there neither distributes it by gossip nor anchors it. Nodes use retained operation/history data first, with IPFS as fallback retrieval for missing content. IPFS storage and optional auxiliary pinning support availability; they do not create identity or grant authorization.
 
 ### Identity and admission
 

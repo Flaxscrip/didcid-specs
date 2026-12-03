@@ -10,7 +10,8 @@ Non-local creation operations and subsequent changes are distributed through Hyp
 
 - **Potentially lasting disclosure**: Once distributed, an operation may be retained indefinitely by peers or other recipients. Neither gossip nor IPFS guarantees permanent availability.
 - **No guaranteed erasure**: Removing a local record or unpinning IPFS content cannot remove copies held by other parties. Content addressing detects changed content; it does not itself prevent every copy from being deleted.
-- **Public distribution**: Treat non-local operations as public once shared. Local-only DIDs are not queued for gossip, but local handling is not an encryption mechanism or a guarantee against disclosure through other storage or service access.
+- **Public distribution**: Treat non-local operations as public once shared.
+- **`local` DIDs are stored in IPFS**: Operations of DIDs using the `local` registry are not queued for gossip and are not anchored, but the node that accepts them stores each one in IPFS under its operation ID, as it does on every registry. A `local` DID's suffix is the CID of its creation operation, so anyone who knows the DID knows what to request, and an IPFS node can serve the blocks it holds to other IPFS peers that request them by CID. `local` means not distributed by gossip and not anchored; it does not keep operations out of IPFS, and it is not an encryption mechanism.
 
 Implementations MUST NOT include sensitive personal data in the creation operation beyond what is required for DID function (the public key and registration metadata).
 

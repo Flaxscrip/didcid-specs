@@ -74,6 +74,7 @@ Upon receiving the operation, the node must:
 
 1. Select the authorizing document under Operation Authorization and verify the proof.
 1. For direct submission, require the current accepted head as `previd`. Imported competing branches use their selected predecessor under Protocol Rules.
+1. Store the operation in IPFS under its operation ID, which becomes the new version's `versionId`, on every registry including `local`.
 1. Record the operation on the registry selected by the predecessor's registration (or forward the request to a trusted node that supports the specified registry).
 
 ### Batch vs. Immediate Registration
@@ -88,6 +89,7 @@ sequenceDiagram
     
     Client->>Node: POST update operation
     Node->>Node: Verify proof and previd
+    Node->>Node: Store operation in IPFS
     Node->>Node: Queue non-local operation for Hyperswarm gossip
     Node->>Registry: Record update for registry confirmation
     Registry-->>Node: Confirmation

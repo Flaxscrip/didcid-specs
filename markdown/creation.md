@@ -62,7 +62,8 @@ Upon receiving the operation, the node must:
 
 1. Verify the proof.
 1. Apply [[ref: JCS]] to the operation object.
-1. Retain the [[ref: seed document]] and distribute it through Hyperswarm unless the DID uses the `local` registry. Archon also stores content in IPFS for fallback retrieval; storage does not grant the identifier or authorize the operation.
+1. Store the operation in IPFS under its operation ID, the CID that is the DID suffix, on every registry including `local`. Storage does not grant the identifier or authorize the operation.
+1. Retain the [[ref: seed document]] and distribute it through Hyperswarm unless the DID uses the `local` registry.
 
 The complete signed agent operation above has canonical CID `bagaaiera7apdjgpe7jleguoioddew7oqqxn2iqlsowktnbnqksf7bpzuntka`, yielding DID `did:cid:bagaaiera7apdjgpe7jleguoioddew7oqqxn2iqlsowktnbnqksf7bpzuntka`.
 
@@ -119,6 +120,7 @@ Upon receiving the operation, the node must:
 
 1. Verify the proof is valid for the specified controller.
 1. Apply [[ref: JCS]] to the operation object.
-1. Retain the seed document and distribute it through Hyperswarm unless the DID uses the `local` registry, with IPFS available for fallback retrieval.
+1. Store the operation in IPFS under its operation ID, on every registry including `local`.
+1. Retain the seed document and distribute it through Hyperswarm unless the DID uses the `local` registry.
 
 The asset example has DID `did:cid:bagaaierancfl35mj7m4gejwewe2no335bkl527gjlz22dwba5sgybdvevt4q`. Its controller is the agent above. Both creation forms MUST satisfy the Protocol Rules, including identity, registration, size, and authorization checks.
