@@ -37,6 +37,7 @@ Upon receiving the operation, the node must:
 
 1. Select the authorizing document under Operation Authorization and verify the proof.
 1. For direct submission require the current head as `previd`; import evaluates the selected live predecessor.
+1. Store the operation in IPFS under its operation ID, on every registry including `local`.
 1. Record the operation on the predecessor's registry (or forward the request to a trusted node that supports the specified registry).
 
 ### Post-Revocation Resolution

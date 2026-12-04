@@ -128,7 +128,7 @@ Mitigations:
 
 The `did:cid` method separates key custody from network operations into two distinct components with a well-defined trust boundary.
 
-The **[[def: Keymaster, The client-side wallet component that holds private keys, signs operations locally, and submits them to a Gatekeeper node — private keys never leave the Keymaster]]** holds private keys exclusively on the client and signs all operations locally before submission. The **[[def: Gatekeeper, The server-side node component that interfaces with IPFS, registries, and the broader network — it receives only signed operations and never has access to private keys]]** is the network-facing node that retains signed operations, queues their gossip distribution and registry submission, uses IPFS for fallback content retrieval, and serves DID resolution responses.
+The **[[def: Keymaster, The client-side wallet component that holds private keys, signs operations locally, and submits them to a Gatekeeper node — private keys never leave the Keymaster]]** holds private keys exclusively on the client and signs all operations locally before submission. The **[[def: Gatekeeper, The server-side node component that interfaces with IPFS, registries, and the broader network — it receives only signed operations and never has access to private keys]]** is the network-facing node that retains signed operations, stores them in IPFS, queues their gossip distribution and registry submission, uses IPFS for fallback content retrieval, and serves DID resolution responses.
 
 Key trust properties of this separation:
 
